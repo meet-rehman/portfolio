@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdul Rehman - AI for Architecture Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --text-color: #333;
+            --light-bg: #f8f9fa;
+            --white: #ffffff;
+            --border-color: #e0e0e0;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+        }
+
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--white);
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="rgba(255,255,255,0.1)"></path></svg>') no-repeat bottom;
+            background-size: cover;
+            opacity: 0.3;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .header .subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            opacity: 0.95;
+        }
+
+        .header .tagline {
+            font-size: 1.1rem;
+            opacity: 0.85;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Navigation */
+        .nav {
+            background: var(--white);
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .nav a:hover {
+            background: var(--secondary-color);
+            color: var(--white);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Section Styling */
+        .section {
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary-color);
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        /* Hero Stats */
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            display: block;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Project Cards */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .project-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 2rem;
+            position: relative;
+        }
+
+        .project-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-subtitle {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .project-body {
+            padding: 2rem;
+        }
+
+        .project-description {
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-badge {
+            background: var(--light-bg);
+            color: var(--text-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .project-metrics {
+            background: var(--light-bg);
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1.5rem;
+        }
+
+        .metric-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .metric-item:last-child {
+            border-bottom: none;
+        }
+
+        .metric-label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .metric-value {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--secondary-color);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--secondary-color);
+            color: var(--secondary-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary-color);
+            color: var(--white);
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .skill-category h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-item {
+            padding: 0.7rem 0;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-item:last-child {
+            border-bottom: none;
+        }
+
+        .skill-item::before {
+            content: '✓';
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        /* Use Cases */
+        .use-cases {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .use-case-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--secondary-color);
+            box-shadow: var(--shadow);
+        }
+
+        .use-case-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: var(--light-bg);
+            border-radius: 5px;
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .contact-link:hover {
+            background: var(--secondary-color);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .header .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .projects-grid,
+            .skills-grid,
+            .use-cases {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-content {
+                gap: 0.5rem;
+            }
+            
+            .contact-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Badges */
+        .badge-container {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1>Abdul Rehman</h1>
+            <p class="subtitle">AI Engineer × Architect</p>
+            <p class="tagline">Building intelligent systems that automate architectural workflows and regulatory compliance</p>
+            <div class="badge-container">
+                <span class="badge">🎓 MSc Mobilities (HfWU)</span>
+                <span class="badge">🏗️ BArch Architecture</span>
+                <span class="badge">📍 Munich, Germany</span>
+                <span class="badge">🤖 Multi-Agent Systems</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-content">
+            <a href="#overview">Overview</a>
+            <a href="#projects">Projects</a>
+            <a href="#capabilities">Capabilities</a>
+            <a href="#use-cases">Use Cases</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Overview Section -->
+        <section id="overview" class="section fade-in">
+            <h2 class="section-title">What I Do</h2>
+            <p class="section-subtitle">I bridge the gap between architectural practice and artificial intelligence, creating production-ready systems that solve real workflow problems.</p>
+            
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <span class="stat-number">8,826+</span>
+                    <span class="stat-label">Building Code Documents Processed</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">3</span>
+                    <span class="stat-label">Production AI Systems Deployed</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">&lt;8 min</span>
+                    <span class="stat-label">Avg. Compliance Report Generation</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">99%+</span>
+                    <span class="stat-label">System Accuracy Rate</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="section">
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-subtitle">Production systems demonstrating AI application in architecture and planning</p>
+            
+            <div class="projects-grid">
+                <!-- Project 1: Stuttgart Building Regulations -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-icon">🏛️</div>
+                        <h3 class="project-title">Stuttgart Building Regulations AI</h3>
+                        <p class="project-subtitle">Multi-Agent Regulatory Compliance System</p>
+                    </div>
+                    <div class="project-body">
+                        <p class="project-description">
+                            Production AI system that processes German building codes, legal statutes, and bylaws. Uses multi-agent architecture to analyze complex regulatory requirements and generate professional consultation reports for architects and planners.
+                        </p>
+                        
+                        <div class="tech-stack">
+                            <span class="tech-badge">Python</span>
+                            <span class="tech-badge">FastAPI</span>
+                            <span class="tech-badge">CrewAI</span>
+                            <span class="tech-badge">OpenAI GPT-4</span>
+                            <span class="tech-badge">PostgreSQL</span>
+                            <span class="tech-badge">RAG Architecture</span>
+                        </div>
+                        
+                        <div class="project-metrics">
+                            <div class="metric-item">
+                                <span class="metric-label">Documents Processed</span>
+                                <span class="metric-value">8,826+</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">Processing Time</span>
+                                <span class="metric-value">&lt;8 minutes</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">Status</span>
+                                <span class="metric-value">Production</span>
+                            </div>
+                        </div>
+                        
+                        <div class="project-links">
+                            <a href="#contact" class="btn btn-primary">View Demo</a>
+                            <a href="#contact" class="btn btn-secondary">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: N8N Productivity Agent -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-icon">🤖</div>
+                        <h3 class="project-title">AI Productivity Agent</h3>
+                        <p class="project-subtitle">Multi-Agent Workflow Automation</p>
+                    </div>
+                    <div class="project-body">
+                        <p class="project-description">
+                            Intelligent automation system using n8n workflow orchestration that manages calendar events, creates prioritized to-do lists, and learns user preferences through context memory. Natural language command interface for seamless interaction.
+                        </p>
+                        
+                        <div class="tech-stack">
+                            <span class="tech-badge">n8n</span>
+                            <span class="tech-badge">OpenAI API</span>
+                            <span class="tech-badge">Google Calendar</span>
+                            <span class="tech-badge">Google Sheets</span>
+                            <span class="tech-badge">Simple Memory</span>
+                        </div>
+                        
+                        <div class="project-metrics">
+                            <div class="metric-item">
+                                <span class="metric-label">Execution Time</span>
+                                <span class="metric-value">3-6 seconds</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">Time Saved Weekly</span>
+                                <span class="metric-value">2+ hours</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">Success Rate</span>
+                                <span class="metric-value">99%+</span>
+                            </div>
+                        </div>
+                        
+                        <div class="project-links">
+                            <a href="#contact" class="btn btn-primary">Live Demo</a>
+                            <a href="#contact" class="btn btn-secondary">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: PakCarbon AI -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-icon">🌍</div>
+                        <h3 class="project-title">PakCarbon AI</h3>
+                        <p class="project-subtitle">Carbon Credit Verification System</p>
+                    </div>
+                    <div class="project-body">
+                        <p class="project-description">
+                            AI-powered system for automated carbon credit verification combining satellite data analysis, compliance checking, and blockchain certification. Reduces verification time from 6 months to minutes while maintaining accuracy.
+                        </p>
+                        
+                        <div class="tech-stack">
+                            <span class="tech-badge">CrewAI</span>
+                            <span class="tech-badge">FastAPI</span>
+                            <span class="tech-badge">PostgreSQL</span>
+                            <span class="tech-badge">NASA/Copernicus Data</span>
+                            <span class="tech-badge">Blockchain</span>
+                        </div>
+                        
+                        <div class="project-metrics">
+                            <div class="metric-item">
+                                <span class="metric-label">Market Opportunity</span>
+                                <span class="metric-value">$2.25B</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">Cost Reduction</span>
+                                <span class="metric-value">99%</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">Time Saved</span>
+                                <span class="metric-value">6 months → 2 min</span>
+                            </div>
+                        </div>
+                        
+                        <div class="project-links">
+                            <a href="#contact" class="btn btn-primary">Case Study</a>
+                            <a href="#contact" class="btn btn-secondary">Documentation</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Capabilities Section -->
+        <section id="capabilities" class="section">
+            <h2 class="section-title">Technical Capabilities</h2>
+            <p class="section-subtitle">Comprehensive skill set bridging architecture, AI, and software engineering</p>
+            
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>AI & Machine Learning</h3>
+                    <ul class="skill-list">
+                        <li class="skill-item">Multi-Agent Systems (CrewAI)</li>
+                        <li class="skill-item">Large Language Models (GPT-4, Claude, Gemini)</li>
+                        <li class="skill-item">RAG (Retrieval Augmented Generation)</li>
+                        <li class="skill-item">Vector Databases & Embeddings</li>
+                        <li class="skill-item">Natural Language Processing</li>
+                        <li class="skill-item">Prompt Engineering</li>
+                        <li class="skill-item">AI Agent Orchestration</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Software Development</h3>
+                    <ul class="skill-list">
+                        <li class="skill-item">Python (Advanced)</li>
+                        <li class="skill-item">FastAPI & REST APIs</li>
+                        <li class="skill-item">PostgreSQL & Database Design</li>
+                        <li class="skill-item">Docker & Containerization</li>
+                        <li class="skill-item">Git & Version Control</li>
+                        <li class="skill-item">Cloud Deployment (Railway, Azure)</li>
+                        <li class="skill-item">n8n Workflow Automation</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Architecture & BIM</h3>
+                    <ul class="skill-list">
+                        <li class="skill-item">Architectural Design & Planning</li>
+                        <li class="skill-item">Building Regulations & Compliance</li>
+                        <li class="skill-item">Revit & BIM Workflows</li>
+                        <li class="skill-item">AutoCAD & Technical Drawing</li>
+                        <li class="skill-item">Rhino & 3D Modeling</li>
+                        <li class="skill-item">Construction Documentation</li>
+                        <li class="skill-item">German Building Codes (HOAI, DIN)</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Business & Strategy</h3>
+                    <ul class="skill-list">
+                        <li class="skill-item">Business Development</li>
+                        <li class="skill-item">Client Communication</li>
+                        <li class="skill-item">Project Management</li>
+                        <li class="skill-item">Technical Documentation</li>
+                        <li class="skill-item">Stakeholder Coordination</li>
+                        <li class="skill-item">Market Research & Analysis</li>
+                        <li class="skill-item">PropTech/RegTech Strategy</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Use Cases Section -->
+        <section id="use-cases" class="section">
+            <h2 class="section-title">AI Solutions for Architecture</h2>
+            <p class="section-subtitle">Practical applications I can develop for architectural practices</p>
+            
+            <div class="use-cases">
+                <div class="use-case-card">
+                    <h3>🔍 Compliance Automation</h3>
+                    <p>Automated checking of building codes, zoning regulations, and standards (DIN, HOAI, FLL) with instant feedback and documentation.</p>
+                </div>
+
+                <div class="use-case-card">
+                    <h3>📋 Document Intelligence</h3>
+                    <p>AI-powered analysis of RFIs, submittals, specifications, and contract documents with automated routing and tracking.</p>
+                </div>
+
+                <div class="use-case-card">
+                    <h3>🎨 Design Assistance</h3>
+                    <p>AI agents that suggest design alternatives, material selections, and optimization strategies based on project requirements.</p>
+                </div>
+
+                <div class="use-case-card">
+                    <h3>📊 Project Reporting</h3>
+                    <p>Automated generation of progress reports, meeting minutes, and technical documentation from project data.</p>
+                </div>
+
+                <div class="use-case-card">
+                    <h3>💰 Cost Estimation</h3>
+                    <p>AI-powered quantity takeoffs, cost calculations, and budget tracking integrated with BIM workflows.</p>
+                </div>
+
+                <div class="use-case-card">
+                    <h3>🗺️ GIS Analysis</h3>
+                    <p>Automated processing of geospatial data, environmental analysis, and site suitability assessment.</p>
+                </div>
+
+                <div class="use-case-card">
+                    <h3>🏗️ Construction Monitoring</h3>
+                    <p>AI-assisted quality control, defect detection from photos, and automated punch list generation.</p>
+                </div>
+
+                <div class="use-case-card">
+                    <h3>📚 Knowledge Management</h3>
+                    <p>Internal wikis and knowledge bases with AI search, making firm expertise instantly accessible.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="contact-section">
+                <h2 class="section-title" style="text-align: center;">Let's Collaborate</h2>
+                <p class="section-subtitle">
+                    Open to werkstudent positions, consulting projects, and research collaborations in AI + Architecture
+                </p>
+                
+                <div class="contact-links">
+                    <a href="https://linkedin.com/in/your-profile" class="contact-link">
+                        <span>💼</span>
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="https://github.com/your-username" class="contact-link">
+                        <span>💻</span>
+                        <span>GitHub</span>
+                    </a>
+                    <a href="mailto:your.email@example.com" class="contact-link">
+                        <span>✉️</span>
+                        <span>Email</span>
+                    </a>
+                    <a href="#" class="contact-link">
+                        <span>📄</span>
+                        <span>Download CV</span>
+                    </a>
+                </div>
+
+                <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border-color);">
+                    <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Current Focus</h3>
+                    <p style="max-width: 800px; margin: 0 auto; color: #666;">
+                        Actively participating in BDLA's "AI in Landscape Architecture" webinar series and seeking opportunities to apply multi-agent systems to architectural workflows. Available for werkstudent positions and collaborative projects in Munich/Stuttgart area or remote.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 Abdul Rehman. All rights reserved.</p>
+        <p style="margin-top: 0.5rem; opacity: 0.8; font-size: 0.9rem;">
+            Building the future of AI-powered architecture | Munich, Germany
+        </p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Update navigation active state on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('.section');
+            const navLinks = document.querySelectorAll('.nav a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.style.background = '';
+                link.style.color = '';
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.style.background = 'var(--secondary-color)';
+                    link.style.color = 'var(--white)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
